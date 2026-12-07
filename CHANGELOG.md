@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.0.1a7](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/tree/0.0.1a7) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/compare/0.0.1a6...0.0.1a7)
+
+**Closed issues:**
+
+- CI installs dependencies from git branches [\#7](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/issues/7)
+
+**Merged pull requests:**
+
+- ci: install the dependencies from PyPI, not from git branches [\#8](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.1a6](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/tree/0.0.1a6) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/compare/0.0.1a5...0.0.1a6)
+
+**Merged pull requests:**
+
+- fix: allow ovos-plugin-manager 3 [\#6](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/pull/6) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a5](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/tree/0.0.1a5) (2026-09-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/compare/0.0.1a4...0.0.1a5)
