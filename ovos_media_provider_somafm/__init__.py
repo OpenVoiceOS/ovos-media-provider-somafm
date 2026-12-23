@@ -13,9 +13,14 @@ distinct codec/bitrate is a separate ``Release`` of the same ``Work``). Search
 is therefore a local filter over the station list — no per-query network search
 endpoint exists — matching ``signals.title`` against channel name/description
 and ``signals.content_genres`` against the channel genre tags.
+
+A title that names the service ("groove salad on soma fm") asks for the channel
+that it also names, or for all of them.
 """
+from os.path import dirname, join
 from typing import ClassVar, List, Optional, Set
 
+from ovos_spec_tools.resources import LocaleResources, utterance_contains
 from ovos_utils.log import LOG
 
 from mediavocab import MediaType, Release, Signals
@@ -26,6 +31,10 @@ from radiosoma import get_stations
 from radiosoma.converters import station_to_releases
 
 from ovos_media_provider_somafm.version import __version__  # noqa: F401
+
+
+# confidence of a channel when the request names the service
+NAMED_SERVICE = 0.9
 
 
 class SomaFMMediaProvider(MediaProvider):
@@ -42,6 +51,16 @@ class SomaFMMediaProvider(MediaProvider):
         super().__init__(config)
         # max channels to return per search, overridable via plugin config
         self.max_results: int = int(self.config.get("max_results", 10))
+        self._locale = LocaleResources(join(dirname(__file__), "locale"))
+
+    def _without_service(self, title: str, lang: str) -> Optional[str]:
+        """``title`` without the name of the service and "radio", None when it is not named."""
+        # the name is the same in every language, so any language has it from en-US
+        name_lang = lang if self._locale.voc_list("somafm", lang) else "en-US"
+        if not self._locale.voc_match(title, "somafm", name_lang):
+            return None
+        rest = self._locale.remove_voc(title, "somafm", name_lang)
+        return self._locale.remove_voc(rest, "radio", lang).strip()
 
     @staticmethod
     def _station_matches(station, title: str, genres: List[str]) -> bool:
@@ -93,12 +112,29 @@ class SomaFMMediaProvider(MediaProvider):
 
         releases: List[Release] = []
         try:
+            stations = get_stations()
+            confidence = None  # the pipeline compares the titles
+            rest = self._without_service(title, lang)
+            if rest is not None:
+                confidence = NAMED_SERVICE
+                title = ""
+                stations = list(stations)
+                named = [s for s in stations if utterance_contains(rest, [s.title])]
+                if named:
+                    # the longest name: "Groove Salad Classic", not "Groove Salad"
+                    stations = [max(named, key=lambda s: len(s.title))]
+                elif rest and medium != MediaType.RADIO:
+                    return []
+
             matched = 0
-            for station in get_stations():
+            for station in stations:
                 if not self._station_matches(station, title, genres):
                     continue
                 try:
-                    releases.extend(station_to_releases(station))
+                    for release in station_to_releases(station):
+                        if confidence is not None:
+                            release.match_confidence = confidence
+                        releases.append(release)
                 except Exception:
                     LOG.exception(
                         f"Failed to convert SomaFM station to Release: "

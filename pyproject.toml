@@ -24,6 +24,7 @@ dependencies = [
     "mediavocab>=1.0.0",
     "ovos-plugin-manager>=2.8.0a1",
     "radiosoma>=0.0.2a2",
+    "ovos-spec-tools>=0.4.0a1",
 ]
 
 [project.optional-dependencies]
@@ -38,6 +39,9 @@ somafm = "ovos_media_provider_somafm:SomaFMMediaProvider"
 
 [tool.setuptools]
 packages = ["ovos_media_provider_somafm"]
+
+[tool.setuptools.package-data]
+ovos_media_provider_somafm = ["locale/*/*.voc"]
 
 [tool.setuptools.dynamic]
 version = { attr = "ovos_media_provider_somafm.version.__version__" }
