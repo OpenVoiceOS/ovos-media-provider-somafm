@@ -38,6 +38,10 @@ releases = provider.search(Signals(title="deep space"))
 A query with neither `title` nor `content_genres` set matches every station,
 so a bare `RADIO` request browses the whole catalog.
 
+A title that names the service gets the channel that it also names: "groove salad
+on soma fm" finds Groove Salad. "Soma FM" or "Soma FM radio" gets all channels. The
+words are in `locale/`.
+
 ## Routing
 
 | Axis | Value |
