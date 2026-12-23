@@ -170,5 +170,8 @@ def test_generic_medium_browses_catalog():
 
 def test_known_names_are_the_names_of_the_channels():
     stations = [_FakeStation("Groove Salad"), _FakeStation("Drone Zone")]
-    with patch("ovos_media_provider_somafm.get_stations", return_value=iter(stations)):
-        assert SomaFMMediaProvider().known_names("es-ES") == ["Groove Salad", "Drone Zone"]
+    provider = SomaFMMediaProvider()
+    with patch("ovos_media_provider_somafm.get_stations", return_value=iter(stations)) as client:
+        assert provider.known_names("es-ES") == ["Groove Salad", "Drone Zone"]
+        assert provider.known_names("fr-FR") == ["Groove Salad", "Drone Zone"]
+    client.assert_called_once_with()

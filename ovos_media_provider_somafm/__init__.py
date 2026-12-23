@@ -51,6 +51,7 @@ class SomaFMMediaProvider(MediaProvider):
         super().__init__(config)
         # max channels to return per search, overridable via plugin config
         self.max_results: int = int(self.config.get("max_results", 10))
+        self._names: List[str] = []
         self._locale = LocaleResources(join(dirname(__file__), "locale"))
 
     def _without_service(self, title: str, lang: str) -> Optional[str]:
@@ -86,8 +87,13 @@ class SomaFMMediaProvider(MediaProvider):
         return False
 
     def known_names(self, lang: str) -> List[str]:
-        """The names of the channels, the same ones in each language. Reads the network."""
-        return [station.title for station in get_stations()]
+        """The names of the channels, the same ones in each language.
+
+        The first call reads the network.
+        """
+        if not self._names:
+            self._names = [station.title for station in get_stations()]
+        return self._names
 
     def search(self, signals: Signals, lang: str = "en-us", *,
                supported_playback_types: Optional[Set[str]] = None,
