@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a8](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/tree/0.0.1a8) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/compare/0.0.1a7...0.0.1a8)
+
+**Merged pull requests:**
+
+- feat: play the channel of "groove salad on soma fm" [\#9](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/pull/9) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a7](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/tree/0.0.1a7) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/compare/0.0.1a6...0.0.1a7)
