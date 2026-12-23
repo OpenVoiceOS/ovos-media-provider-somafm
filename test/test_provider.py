@@ -166,3 +166,9 @@ def test_generic_medium_browses_catalog():
                   side_effect=lambda s: [_make_release(s.title)]):
         results = prov.search(Signals(medium=MediaType.GENERIC))
     assert {r.work.title for r in results} == {"A", "B"}
+
+
+def test_known_names_are_the_names_of_the_channels():
+    stations = [_FakeStation("Groove Salad"), _FakeStation("Drone Zone")]
+    with patch("ovos_media_provider_somafm.get_stations", return_value=iter(stations)):
+        assert SomaFMMediaProvider().known_names("es-ES") == ["Groove Salad", "Drone Zone"]

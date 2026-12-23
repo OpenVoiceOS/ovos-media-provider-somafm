@@ -85,6 +85,10 @@ class SomaFMMediaProvider(MediaProvider):
 
         return False
 
+    def known_names(self, lang: str) -> List[str]:
+        """The names of the channels, the same ones in each language. Reads the network."""
+        return [station.title for station in get_stations()]
+
     def search(self, signals: Signals, lang: str = "en-us", *,
                supported_playback_types: Optional[Set[str]] = None,
                blocked_genres: Optional[Set[str]] = None,
