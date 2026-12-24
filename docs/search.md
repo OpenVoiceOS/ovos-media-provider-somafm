@@ -26,7 +26,7 @@ This section applies to a title that does not name SomaFM.
 - A genre tag in `content_genres` must be a part of the genre text of the channel.
   The case of the letters has no effect.
 - A query with a title and genre tags gets each channel that matches the title or a tag.
-- A query with no title and no genre tags gets all channels.
+- A query with no title and no genre tags matches all channels.
 
 ## A title that names SomaFM
 
@@ -37,13 +37,23 @@ Then it reads the rest of the title:
 
 - When the rest contains a channel name as whole words, the search returns that channel only.
   When two names match, the longest name wins.
-- When the rest is empty, the search returns all channels.
-- When the rest has other words and the media type is `radio`, the search returns all channels.
+- When the rest is empty, all channels match.
+- When the rest has other words and the media type is `radio`, all channels match.
 - When the rest has other words and the media type is not `radio`, the search returns nothing.
 
 The genre tags of the query also apply to these channels.
+The search returns the first `max_results` channels that match.
+The default is 10.
 
-The tests of the repository use these titles:
+The plugin removes the words from the title, not from the channel names.
+So a request that names SomaFM does not select these channels by their full names:
+
+- `SomaFM Live` and `SomaFM Specials`, because each name holds the name of the service.
+- A channel such as `Synphaera Radio`, when the radio words of the request language include `radio`.
+
+For `Synphaera Radio`, leave out the name of the service: `synphaera radio`.
+
+The tests of the repository use these titles with a list of 5 channels, so `all` means all 5 channels:
 
 | Title | Media type | Channels | `match_confidence` |
 |---|---|---|---|
@@ -98,6 +108,10 @@ These rules belong to `ovos-ocp-pipeline-plugin` 1.6.0a1 and later, not to this 
 - The pipeline asks this plugin about radio, news and music requests, and about requests without a type.
 - The pipeline gives the words of the request as the title, without the play verb.
   A request that names only the media type has an empty title.
+- A radio or news request can have a media word at its start or end, as in `secret agent radio`.
+  The pipeline then searches a second time without that word.
+  It takes 5 points off the score of each result of the second search.
+  When both searches find the same stream, the higher score stays.
 - The pipeline sets no `content_genres`.
 - A result that names SomaFM gets the score 90.
 - A radio request with an empty title gives each channel the score 60.

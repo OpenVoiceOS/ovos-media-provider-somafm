@@ -28,8 +28,11 @@ uv pip install --python .venv/bin/python --prerelease=allow -e ".[test]"
 Run the lint check of `lint.yml`:
 
 ```bash
-uvx ruff check .
+uvx ruff@0.15.22 check .
 ```
+
+The value `RUFF` in the `lint.yml` of `OpenVoiceOS/gh-automations` sets the ruff release of the CI.
+Use the same release.
 
 Check the tables of the documentation against the source:
 

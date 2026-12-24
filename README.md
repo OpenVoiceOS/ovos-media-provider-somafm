@@ -20,7 +20,10 @@ Run this command in the Python environment that runs OpenVoiceOS:
 uv pip install --prerelease=allow "ovos-ocp-pipeline-plugin>=1.6.0a1" ovos-media-provider-somafm
 ```
 
-The `--prerelease=allow` flag is necessary because this plugin and the pipeline version that it needs are prereleases.
+The `--prerelease=allow` flag is necessary because this plugin has only prereleases.
+The stable releases of the OCP pipeline, up to 1.1.18, do not load media providers.
+The install line sets 1.6.0a1 as the minimum version of the pipeline.
+From that version, a radio request without a channel name, such as "play the radio", can play a channel of this plugin.
 
 Then restart OpenVoiceOS.
 For each radio or music search, the plugin downloads the channel list from `api.somafm.com`.
