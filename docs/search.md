@@ -113,7 +113,7 @@ These rules belong to `ovos-ocp-pipeline-plugin` 1.6.0a1 and later, not to this 
   It takes 5 points off the score of each result of the second search.
   When both searches find the same stream, the higher score stays.
 - The pipeline sets no `content_genres`.
-- A result that names SomaFM gets the score 90.
+- When the request names SomaFM, each result gets the score 90.
 - A radio request with an empty title gives each channel the score 60.
 - A music or news request with an empty title gives the score 0.
 - When a result has no score and the title is not empty, the pipeline compares the channel name with the title.

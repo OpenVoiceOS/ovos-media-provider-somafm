@@ -48,7 +48,7 @@ The workflows in `.github/workflows/` call the shared workflows of `OpenVoiceOS/
 |---|---|
 | `build_tests.yml` | Build, install with `[test]`, run `test/` |
 | `coverage.yml` | Run `test/` with coverage |
-| `lint.yml` | `ruff check .` |
+| `lint.yml` | `ruff check .`, which only reports, and `actionlint` on `.github/workflows/`, which fails the job |
 | `license_tests.yml` | Licenses of the dependencies |
 | `pip_audit.yml` | Known vulnerabilities of the dependencies |
 | `repo-health.yml` | Repository health |

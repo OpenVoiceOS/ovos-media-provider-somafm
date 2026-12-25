@@ -26,7 +26,8 @@ The install line sets 1.6.0a1 as the minimum version of the pipeline.
 From that version, a radio request without a channel name, such as "play the radio", can play a channel of this plugin.
 
 Then restart OpenVoiceOS.
-For each radio or music search, the plugin downloads the channel list from `api.somafm.com`.
+The plugin downloads the channel list from `api.somafm.com` for each radio, music or news search.
+It also downloads the list for each search without a media type.
 The device needs an internet connection.
 
 ## Configuration
