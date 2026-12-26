@@ -52,6 +52,7 @@ So a request that names SomaFM does not select these channels by their full name
 - A channel such as `Synphaera Radio`, when the radio words of the request language include `radio`.
 
 For `Synphaera Radio`, leave out the name of the service: `synphaera radio`.
+The issue [A request that names SomaFM cannot select a channel whose name holds the word "SomaFM" or "Radio"](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/issues/10) tracks this limit.
 
 The tests of the repository use these titles with a list of 5 channels, so `all` means all 5 channels:
 
