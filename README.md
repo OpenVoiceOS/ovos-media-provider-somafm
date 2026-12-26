@@ -1,75 +1,87 @@
 # ovos-media-provider-somafm
 
-OVOS **MediaProvider** plugin for [SomaFM](https://somafm.com). It replaces
-the deprecated OCP search skill
-[`ovos-skill-somafm`](https://github.com/OpenVoiceOS/ovos-skill-somafm).
+<!-- agent-hint
+covers: what the plugin does, install, configuration, one Python example
+source: ovos_media_provider_somafm/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-Instead of broadcasting `ovos.common_play.query` over the bus and waiting for
-skills to answer, the OCP pipeline loads MediaProvider plugins in-process,
-gates them by routing, and calls `search()` directly. This plugin wraps the
-[`radiosoma`](https://github.com/TigreGotico/radiosoma) client. Its
-`converters.station_to_releases` function maps each SomaFM channel into
-[`mediavocab.Release`](https://github.com/TigreGotico/mediavocab) objects, one
-per stream encoding.
-
-SomaFM is a fixed, curated channel list, so `search()` is a local filter over
-the station catalog. It matches `signals.title` against the channel name and
-description, and `signals.content_genres` against the channel genre tags.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) media provider plugin searches the radio channels of [SomaFM](https://somafm.com).
+The OCP pipeline loads the plugin and calls its `search()` method for a play request.
+The plugin replaces the skill [`ovos-skill-somafm`](https://github.com/OpenVoiceOS/ovos-skill-somafm).
 
 ## Install
 
+Run this command in the Python environment that runs OpenVoiceOS:
+
 ```bash
-pip install ovos-media-provider-somafm
+uv pip install --prerelease=allow "ovos-ocp-pipeline-plugin>=1.6.0a1" ovos-media-provider-somafm
 ```
 
-## Usage
+The `--prerelease=allow` flag is necessary because this plugin has only prereleases.
+The stable releases of the OCP pipeline, up to 1.1.18, do not load media providers.
+The install line sets 1.6.0a1 as the minimum version of the pipeline.
+From that version, a radio request without a channel name, such as "play the radio", can play a channel of this plugin.
 
-The OCP pipeline discovers and loads this plugin through its entry point. To
-call it directly:
-
-```python
-from mediavocab import Signals
-from ovos_media_provider_somafm import SomaFMMediaProvider
-
-provider = SomaFMMediaProvider()
-releases = provider.search(Signals(title="deep space"))
-```
-
-A query with neither `title` nor `content_genres` set matches every station,
-so a bare `RADIO` request browses the whole catalog.
-
-A title that names the service gets the channel that it also names: "groove salad
-on soma fm" finds Groove Salad. "Soma FM" or "Soma FM radio" gets all channels. The
-words are in `locale/`.
-
-## Routing
-
-| Axis | Value |
-|------|-------|
-| `media` | `RADIO` |
-| `playback_type` | `AUDIO` |
-| `genre_filter` | *(none)* |
-
-## Entry point
-
-```toml
-[project.entry-points."opm.media.provider"]
-somafm = "ovos_media_provider_somafm:SomaFMMediaProvider"
-```
+Then restart OpenVoiceOS.
+The plugin downloads the channel list from `api.somafm.com` for each radio, music or news search.
+It also downloads the list for each search without a media type.
+The device needs an internet connection.
 
 ## Configuration
 
-| Key | Default | Description |
-|-----|---------|-------------|
-| `max_results` | `10` | Maximum number of matching channels returned per search. |
+The plugin needs no configuration.
+To change a value, put it in `mycroft.conf`:
 
-## Related projects
+```json
+{
+  "media_providers": {
+    "somafm": {
+      "max_results": 5
+    }
+  }
+}
+```
 
-- [`ovos-plugin-manager`](https://github.com/OpenVoiceOS/ovos-plugin-manager): defines the `MediaProvider` template this plugin implements.
-- [`radiosoma`](https://github.com/TigreGotico/radiosoma): the SomaFM API client this plugin wraps.
-- [`mediavocab`](https://github.com/TigreGotico/mediavocab): the `Release`/`Signals` vocabulary used to describe search queries and results.
-- [`ovos-skill-somafm`](https://github.com/OpenVoiceOS/ovos-skill-somafm): the deprecated OCP search skill this plugin replaces.
+| Key | Default | Read by | Effect |
+|---|---|---|---|
+| `max_results` | `10` | plugin | The maximum number of channels that one search returns. Set 1 or more. |
+| `enabled` | not set | plugin loader | The value `false` stops the load of this plugin. |
+
+The OCP pipeline also accepts a `media_providers` block under `intents.ovos-ocp-pipeline-plugin`.
+When that block exists, the pipeline does not read the top-level block.
+
+## Use from Python
+
+```python
+from mediavocab import MediaType, Signals
+from ovos_media_provider_somafm import SomaFMMediaProvider
+
+provider = SomaFMMediaProvider({"max_results": 3})
+query = Signals(title="groove salad on soma fm", medium=MediaType.RADIO)
+
+for release in provider.search(query):
+    print(release.work.title, release.codec, release.bitrate, release.uri)
+```
+
+The output depends on the channel list that SomaFM serves.
+
+## Documentation
+
+| Page | What you get there |
+|---|---|
+| [What a search returns](docs/search.md) | The requests that the plugin answers, the channels that it returns and their scores |
+| [Use from Python](docs/python.md) | The class, the arguments of `search()` and the fields of a result |
+| [OVOS technical manual: Music and Radio](https://openvoiceos.github.io/beta-technical-manual/skill-examples-media/) | Media providers for radio, news and local files |
+
+## Credits
+
+SomaFM makes the channels and the streams.
+The plugin reads them with the [`radiosoma`](https://github.com/TigreGotico/radiosoma) client and returns [`mediavocab`](https://github.com/TigreGotico/mediavocab) objects.
+The `MediaProvider` base class comes from [`ovos-plugin-manager`](https://github.com/OpenVoiceOS/ovos-plugin-manager).
 
 ## License
 
-Apache-2.0
+Apache-2.0. See [LICENSE](LICENSE).
