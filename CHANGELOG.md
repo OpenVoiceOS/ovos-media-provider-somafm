@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a9](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/tree/0.0.1a9) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/compare/0.0.1a8...0.0.1a9)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#11](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a8](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/tree/0.0.1a8) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-somafm/compare/0.0.1a7...0.0.1a8)
